@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card processing for merchants Stripe turned down — AU</title>
+<meta name="description" content="Card acceptance on a verified Australian Stripe account. Raw-card API, 2D/3DS, T+3 USDT settlement.">
+<style>
+  :root{--bg:#0b0d10;--panel:#14181d;--line:#232a32;--txt:#e7edf3;--dim:#8a97a5;--ok:#3ddc84;--warn:#ffc857}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ok);border:1px solid #1f4d36;background:#0f1f17;padding:5px 10px;border-radius:999px}
+  h1{font-size:34px;line-height:1.2;margin:18px 0 12px;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--ok)}
+  .sub{color:var(--dim);font-size:17px;margin:0 0 26px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}h1{font-size:27px}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card b{display:block;font-size:14px;margin-bottom:4px}
+  .card span{color:var(--dim);font-size:13.5px}
+  .price{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:24px 0}
+  .price .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #222932;font-size:15px}
+  .price .row:last-child{border:0}
+  .price .row b{font-size:19px}
+  .hint{color:var(--dim);font-size:13px;margin-top:10px}
+  h2{font-size:19px;margin:34px 0 10px}
+  ol,ul{padding-left:20px;color:#c9d4de}
+  li{margin:7px 0}
+  .form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:34px}
+  label{display:block;font-size:13px;color:var(--dim);margin:12px 0 5px}
+  input,select,textarea{width:100%;background:#0f1318;border:1px solid #2a323c;border-radius:8px;color:var(--txt);padding:11px 12px;font-size:15px;font-family:inherit}
+  button{width:100%;margin-top:18px;background:var(--ok);color:#06210f;border:0;border-radius:9px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+  .fine{color:#66727e;font-size:12px;margin-top:18px;line-height:1.6}
+  .warn{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<span class="tag">AU · card acceptance</span>
+<h1>Take cards again, even if <em>Stripe said no</em>.</h1>
+<p class="sub">You bring the store and the traffic. We provide the account, the checkout and the settlement. No new entity, no waiting weeks for onboarding.</p>
+
+<div class="grid">
+  <div class="card"><b>Raw-card API</b><span>Hosted page or direct API. Your checkout, our acquiring.</span></div>
+  <div class="card"><b>2D by default</b><span>3DS triggered by rule, not by default. No forced challenge on every sale.</span></div>
+  <div class="card"><b>T+3 USDT</b><span>Four business days faster than the T+7 default. TRC-20, no bank delays.</span></div>
+  <div class="card"><b>AUD only</b><span>Local Australian acquiring. AUD pricing, no FX surprises on the ticket.</span></div>
+</div>
+
+<div class="price">
+  <div class="row"><span>Setup</span><b>A$240</b></div>
+  <div class="row"><span>… of which refundable reserve</span><b>A$90</b></div>
+  <div class="row"><span>Rate per transaction</span><b>15%</b></div>
+  <div class="row"><span>Payout</span><b>T+3 business days</b></div>
+  <div class="row"><span>Minimum payout</span><b>A$100</b></div>
+  <p class="hint">A$150 is onboarding and is not refundable. A$90 is a rolling reserve — it absorbs chargebacks and is returned to you if the account closes clean. No monthly fee.</p>
+</div>
+
+<h2>How it runs</h2>
+<ol>
+  <li>You apply below. We review the store — 24 h, usually faster.</li>
+  <li>Invoice A$240. Paid, you get a merchant ID and API credentials.</li>
+  <li>Point your checkout at us, run one A$2 live test. Both sides confirm the callback.</li>
+  <li>Start at A$500/day. Limit lifts after the first clean settlement cycle.</li>
+</ol>
+
+<h2>First week limits</h2>
+<ul>
+  <li>A$150 per transaction, A$500 per day per merchant, A$2,000 per day across the platform.</li>
+  <li>Over A$500 single ticket: manual approval, ask first.</li>
+  <li>Chargebacks over 1% of volume: limit drops until it recovers.</li>
+</ul>
+
+<h2>What we take</h2>
+<ul>
+  <li>Physical goods, digital goods, SaaS, services, subscriptions.</li>
+  <li>Merchants rejected or frozen elsewhere — the normal case, not the exception.</li>
+  <li class="warn">Case by case: crypto, gambling, adult, nutra, IPTV. Ask before paying.</li>
+</ul>
+
+<h2>What you should know</h2>
+<ul>
+  <li>Descriptor reads <code>TRUECITE</code>, MCC 5734. Your customers will see our name, not yours.</li>
+  <li>We are not Stripe. We run on a verified AU Stripe account and settle to you ourselves.</li>
+  <li>Refunds come out of your balance. Chargebacks come out of balance, then the reserve.</li>
+</ul>
+
+<form class="form" action="https://formsubmit.co/info@truecite.com.au" method="POST">
+  <h2 style="margin-top:0">Apply</h2>
+  <input type="hidden" name="_subject" value="Cloak application">
+  <input type="hidden" name="_captcha" value="false">
+  <label>Store URL</label>
+  <input name="store" required placeholder="https://">
+  <label>What do you sell</label>
+  <input name="product" required placeholder="One line">
+  <label>Current monthly card volume (AUD)</label>
+  <select name="volume"><option>under 5k</option><option>5k–20k</option><option>20k–50k</option><option>50k+</option></select>
+  <label>Chargeback rate you are running now</label>
+  <input name="cb" placeholder="e.g. 0.8% / unknown">
+  <label>Why are you moving</label>
+  <textarea name="why" rows="3" placeholder="Frozen, rejected, limit, payout delay…"></textarea>
+  <label>Telegram or email</label>
+  <input name="contact" required placeholder="@handle or email">
+  <button type="submit">Send application</button>
+  <p class="fine">Reply within 24 h. No documents needed to apply — only the store URL and what you sell.</p>
+</form>
+
+</div>
+</body>
+</html>
